@@ -27,14 +27,14 @@ const updated = guide.data.updated?.toLocaleDateString("en-US", {
     All guides
   </a>
 
-  <article class="bg-card border-border rounded-lg border p-4 shadow-xs sm:p-8">
+  <article class="bg-surface rounded-lg border p-4 sm:p-8">
     <header class="border-border mb-6 border-b pb-6">
       <div class="mb-2 flex flex-wrap items-center gap-2">
-        <Badge tone="neutral" appearance="outline" size="sm" eyebrow>{guide.data.category}</Badge>
+        <p class="eyebrow">{guide.data.category}</p>
         {guide.data.draft && <Badge variant="warning" size="sm">Draft</Badge>}
       </div>
-      <h1 class="text-2xl leading-9 sm:text-4xl sm:leading-11">{guide.data.title}</h1>
-      <p class="text-muted-foreground mt-2">{guide.data.description}</p>
+      <h1 class="text-2xl tracking-tight">{guide.data.title}</h1>
+      <p class="text-muted-foreground mt-2 max-w-prose">{guide.data.description}</p>
       {
         (updated || guide.data.owner || guide.data.sourceUrl) && (
           <p class="text-muted-foreground mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
@@ -45,7 +45,7 @@ const updated = guide.data.updated?.toLocaleDateString("en-US", {
                 href={guide.data.sourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="hover:text-foreground inline-flex items-center gap-1 underline underline-offset-4"
+                class="link text-foreground inline-flex items-center gap-1"
               >
                 Original doc
                 <ExternalIcon class="size-3.5" aria-hidden="true" />
@@ -58,8 +58,8 @@ const updated = guide.data.updated?.toLocaleDateString("en-US", {
 
     {
       toc.length > 2 && (
-        <nav aria-label="On this page" class="bg-background border-border mb-6 rounded-md border px-4 py-3 text-sm">
-          <p class="mb-2 text-xs font-bold tracking-wider uppercase">On this page</p>
+        <nav aria-label="On this page" class="bg-background mb-6 rounded-md border px-4 py-3 text-sm">
+          <p class="text-secondary-foreground mb-2 font-mono text-xs font-medium tracking-[0.14em] uppercase">On this page</p>
           <ol class="marker:text-muted-foreground list-decimal space-y-1 pl-6">
             {toc.map((h) => (
               <li>

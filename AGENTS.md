@@ -23,4 +23,4 @@ Consult these guides before working on related tasks:
 
 ## Brand
 
-All UI follows the Sneller brand in `SNELLER_BRAND.md` (copied from github.com/snellersg/sneller-brand). Theme roles are mapped in `src/styles/starwind.css`; use role classes (`bg-primary`, `text-muted-foreground`, …), never raw hex or Tailwind palette colors.
+All UI follows the Sneller brand in `SNELLER_BRAND.md` (copied from github.com/snellersg/sneller-brand). The brand's `tokens.css` and `signature.css` are copied verbatim into `src/styles/sneller/` (re-copy them when the brand changes; don't edit them here), and `src/styles/starwind.css` maps Starwind's extra role names (`card`, `error`, `outline`, …) onto them. Use role classes (`bg-primary`, `text-muted-foreground`, …), never raw hex, Tailwind palette colors or `--ssg-*` tokens. Dark mode follows the OS; the header toggle sets `data-theme` on `<html>`, so don't add a `.dark` class.

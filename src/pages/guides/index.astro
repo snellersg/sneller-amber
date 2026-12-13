@@ -19,10 +19,10 @@ const categories = [...byCategory.keys()].sort();
     guides.length === 0 ? (
       <p class="text-muted-foreground text-sm">No guides yet.</p>
     ) : (
-      <div class="bg-card border-border overflow-hidden rounded-lg border shadow-xs">
+      <div class="bg-surface overflow-hidden rounded-lg border">
         {categories.map((category) => (
           <section>
-            <h2 class="bg-background border-border text-muted-foreground border-b px-3 py-1 font-sans text-xs font-bold tracking-wider uppercase">
+            <h2 class="bg-background border-border text-muted-foreground border-b px-3 py-1 font-mono text-xs font-medium tracking-[0.14em] uppercase">
               {category}
             </h2>
             <ul class="divide-border border-border divide-y border-b">

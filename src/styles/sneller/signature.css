@@ -1,0 +1,136 @@
+/*
+ * Sneller signature layer: type, shape, borders, motion and the small details that
+ * make a site read as Sneller Snow & Grounds. Colors come from tokens.css.
+ *
+ * Don't change this per project. If a page truly needs a different shape or font,
+ * override the variable in the project's global CSS and note why.
+ */
+
+@theme inline {
+  /* Type: Roboto for headings (display), Lato for body and UI text, JetBrains Mono
+     for eyebrows, section numbers, labels and code. Projects load the fonts and set
+     --ssg-font-* to the loaded family names. */
+  --font-sans: var(--ssg-font-sans, "Lato"), system-ui, sans-serif;
+  --font-mono: var(--ssg-font-mono, "JetBrains Mono"), ui-monospace, "SFMono-Regular", monospace;
+  --font-display: var(--ssg-font-display, "Roboto"), system-ui, sans-serif;
+}
+
+/* Sneller signature values, named with Sneller Snow & Grounds' initials. The @theme
+   block below maps Tailwind's names onto them, so `rounded-md`, `border` and
+   `ease-spring` all resolve to a --ssg- value underneath. */
+:root {
+  /* Shape: sharp. Every corner gets the same 2px hint; only pills and avatars
+     (rounded-full) stay round. */
+  --ssg-radius: 2px;
+  --ssg-radius-sm: var(--ssg-radius); /* badges, small controls */
+  --ssg-radius-md: var(--ssg-radius); /* buttons, inputs */
+  --ssg-radius-lg: var(--ssg-radius); /* alerts, popovers */
+  --ssg-radius-xl: var(--ssg-radius); /* cards, dialogs */
+
+  /* Borders: a touch heavier than the usual hairline, so edges read clearly.
+     `border` is 1.5px; `border-2` is there for emphasis. */
+  --ssg-border-width: 1.5px;
+
+  /* Motion: snappy. A slight overshoot on interactions, a long ease-out for entrances. */
+  --ssg-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ssg-ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@theme {
+  --radius: var(--ssg-radius);
+  --radius-sm: var(--ssg-radius-sm);
+  --radius-md: var(--ssg-radius-md);
+  --radius-lg: var(--ssg-radius-lg);
+  --radius-xl: var(--ssg-radius-xl);
+  --default-border-width: var(--ssg-border-width);
+  --ease-spring: var(--ssg-ease-spring);
+  --ease-out-expo: var(--ssg-ease-out-expo);
+}
+
+@layer base {
+  html {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-semibold tracking-tight;
+  }
+
+  ::selection {
+    @apply bg-primary text-primary-foreground;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+
+  * {
+    @apply border-border;
+  }
+}
+
+/* Signature details. Use them the same way on every project. */
+
+/* Small mono label above a heading: <p class="eyebrow">Case study</p> */
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+/* Section index: <span class="section-num">01</span> before a section title. */
+@utility section-num {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-primary);
+
+  &::after {
+    content: " /";
+    color: var(--color-muted-foreground);
+  }
+}
+
+/* Text link: thick brand underline that tightens on hover. */
+@utility link {
+  font-weight: var(--font-weight-medium);
+  text-decoration-line: underline;
+  text-decoration-color: var(--color-primary);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+  transition:
+    text-underline-offset 250ms var(--ease-spring),
+    color 150ms;
+
+  &:hover {
+    text-underline-offset: 2px;
+  }
+}
+
+/* Interactive controls: quick spring on hover and press. */
+@utility press {
+  transition-property: color, background-color, border-color, transform;
+  transition-duration: 200ms;
+  transition-timing-function: var(--ease-spring);
+
+  &:active {
+    transform: scale(0.97);
+    transition-duration: 80ms;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition-property: color, background-color, border-color;
+
+    &:active {
+      transform: none;
+    }
+  }
+}
