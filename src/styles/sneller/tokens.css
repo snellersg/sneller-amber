@@ -1,0 +1,136 @@
+/*
+ * Sneller Snow & Grounds design tokens: the colors.
+ * Shape, type, borders, motion and the signature details live in signature.css.
+ *
+ * Two tiers, like Polaris (--p-*) or Carbon (--cds-*):
+ *   --ssg-*  Sneller's values: the named brand palette and the role defaults built from it.
+ *            Namespaced with Sneller Snow & Grounds' initials. Don't use them in components.
+ *   --*      role names (--primary, --surface, ...) that components and Tailwind use.
+ *            Each one points at its --ssg- value.
+ *
+ * tokens.json (repo root) mirrors these values for design tools and non-code use. Change
+ * both together; `npm test` fails if they drift.
+ *
+ * Components use role utilities (bg-primary, text-muted-foreground, border-border, ...),
+ * never raw hex values, Tailwind palette colors (bg-blue-600) or --ssg- tokens directly.
+ *
+ * Each role is light-dark(<light>, <dark>). Every pair listed in docs/DESIGN.md meets
+ * its WCAG target; re-check contrast when you change them (npm run contrast).
+ *
+ * Theme: follows the OS by default. data-theme="light" | "dark" on <html>
+ * (set by the theme toggle) overrides it.
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* Roles: the public names. Components and Tailwind use only these. */
+  --background: var(--ssg-background);
+  --foreground: var(--ssg-foreground);
+  --surface: var(--ssg-surface);
+  --surface-foreground: var(--ssg-surface-foreground);
+  --muted: var(--ssg-muted);
+  --muted-foreground: var(--ssg-muted-foreground);
+  --border: var(--ssg-border);
+  --input: var(--ssg-input);
+  --ring: var(--ssg-ring);
+  --primary: var(--ssg-primary);
+  --primary-foreground: var(--ssg-primary-foreground);
+  --secondary: var(--ssg-secondary);
+  --secondary-foreground: var(--ssg-secondary-foreground);
+  --accent: var(--ssg-accent);
+  --accent-foreground: var(--ssg-accent-foreground);
+  --success: var(--ssg-success);
+  --success-foreground: var(--ssg-success-foreground);
+  --warning: var(--ssg-warning);
+  --warning-foreground: var(--ssg-warning-foreground);
+  --danger: var(--ssg-danger);
+  --danger-foreground: var(--ssg-danger-foreground);
+
+  /* Sneller values, signed with Sneller Snow & Grounds' initials. */
+  --ssg-signature: "Sneller Snow & Grounds";
+
+  /* Brand palette: the named Sneller colors. */
+  --ssg-sneller-blue: #0a94d5; /* primary */
+  --ssg-rock-salt: #ddc6a6; /* earth-tone accent */
+  --ssg-midnight-asphalt: #121820;
+  --ssg-storm-charcoal: #2f3944;
+  --ssg-steel-blade: #5b6775;
+  --ssg-steel-blade-light: #8a96a8; /* Steel Blade on dark backgrounds */
+  --ssg-winter-frost: #d9e1ea;
+  --ssg-snow-drift: #f7fafc;
+  --ssg-blizzard-white: #ffffff;
+  --ssg-green: #16a249;
+  --ssg-amber: #f59f0a;
+  --ssg-red: #b51c1c;
+  --ssg-red-light: #f26464; /* red on dark backgrounds */
+
+  /* Role defaults, built from the palette. */
+  --ssg-background: light-dark(var(--ssg-snow-drift), var(--ssg-midnight-asphalt));
+  --ssg-foreground: light-dark(var(--ssg-midnight-asphalt), var(--ssg-snow-drift));
+  --ssg-surface: light-dark(var(--ssg-blizzard-white), var(--ssg-storm-charcoal));
+  --ssg-surface-foreground: var(--ssg-foreground);
+  --ssg-muted: light-dark(var(--ssg-winter-frost), var(--ssg-storm-charcoal));
+  --ssg-muted-foreground: light-dark(var(--ssg-steel-blade), var(--ssg-winter-frost));
+  --ssg-border: light-dark(var(--ssg-winter-frost), var(--ssg-steel-blade));
+  --ssg-input: light-dark(var(--ssg-steel-blade), var(--ssg-steel-blade-light));
+  --ssg-ring: var(--ssg-sneller-blue);
+  --ssg-primary: var(--ssg-sneller-blue);
+  --ssg-primary-foreground: var(--ssg-blizzard-white);
+  --ssg-secondary: light-dark(var(--ssg-blizzard-white), var(--ssg-storm-charcoal));
+  --ssg-secondary-foreground: light-dark(var(--ssg-storm-charcoal), var(--ssg-winter-frost));
+  --ssg-accent: var(--ssg-rock-salt);
+  --ssg-accent-foreground: var(--ssg-midnight-asphalt);
+
+  /* Status colors. */
+  --ssg-success: var(--ssg-green);
+  --ssg-success-foreground: var(--ssg-midnight-asphalt);
+  --ssg-warning: var(--ssg-amber);
+  --ssg-warning-foreground: var(--ssg-midnight-asphalt);
+  --ssg-danger: light-dark(var(--ssg-red), var(--ssg-red-light));
+  --ssg-danger-foreground: light-dark(var(--ssg-blizzard-white), var(--ssg-midnight-asphalt));
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* For the rare case a token can't express something. Prefer adding a token. */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) {
+      @slot;
+    }
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-foreground: var(--surface-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-danger: var(--danger);
+  --color-danger-foreground: var(--danger-foreground);
+}
